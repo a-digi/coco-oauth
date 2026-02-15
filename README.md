@@ -38,14 +38,27 @@ oauth/
 
 ```go
 import (
+    "time"
     "github.com/a-digi/coco-oauth/oauth"
 )
 
-// Beispiel für die Initialisierung und Nutzung der Middleware
 func main() {
-    cfg := oauth.NewConfig()
-    // ...Konfiguration anpassen...
-    // Middleware verwenden
+    // Legen Sie Ihr Geheimnis, Aussteller, Publikum, Betreff und Scopes fest
+    secret := []byte("your-secret")
+    issuer := "your-issuer"
+    audience := "your-audience"
+    subject := "user-id"
+    scopes := []string{"read", "write"}
+
+    // Legen Sie eine benutzerdefinierte Ablaufzeit fest (z. B. 30 Minuten)
+    customExpiry := 30 * time.Minute
+
+    // Generieren Sie ein Token mit benutzerdefinierter Ablaufzeit
+    token, exp, err := oauth.SignHS256(secret, issuer, audience, subject, scopes, customExpiry)
+    if err != nil {
+        // Fehler behandeln
+    }
+    // Token und exp verwenden
 }
 ```
 
