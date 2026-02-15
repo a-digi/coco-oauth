@@ -5,7 +5,7 @@ import "net/http"
 func RequireScopes(required []string, next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		ctxScopes, _ := r.Context().Value(CtxScopesKey).([]string)
-		if !hasAllScopes(ctxScopes, required) {
+		if !HasAllScopes(ctxScopes, required) {
 			w.WriteHeader(http.StatusForbidden)
 			return
 		}
@@ -13,7 +13,7 @@ func RequireScopes(required []string, next http.Handler) http.Handler {
 	})
 }
 
-func hasAllScopes(current []string, required []string) bool {
+func HasAllScopes(current []string, required []string) bool {
 	if len(required) == 0 { return true }
 	set := map[string]struct{}{}
 	for _, s := range current { set[s] = struct{}{} }
